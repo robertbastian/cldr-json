@@ -26,6 +26,6 @@ MATCH='.*'
 DRAFTSTATUS="contributed"
 
 # override the version number of CLDR
-#VERSION="<set override version here>"
+VERSION="49.0.0-dev"
 
 EXTRA_JSON_OPTS=""

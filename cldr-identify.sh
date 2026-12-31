@@ -18,10 +18,9 @@ function explain_repo()
     UPSTREAM_VAR=$(echo upstream-$1 | tr a-z- A-Z_)
     UPSTREAM=${!UPSTREAM_VAR:-origin}
     git remote get-url ${UPSTREAM} | sed -E 's/git@github.com:|https:\/\/github.com\/|.git//g'
-    git describe --tags HEAD
+    git describe --tags --always HEAD
 }
 
-echo "* cldr-json info"
 if [[ "$INDATA" == "generate" ]]
 then
     echo "- DATA: " $(cd ${CLDR_DIR}; explain_repo cldr) "(generated)"

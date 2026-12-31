@@ -35,13 +35,12 @@ fi
 echo "VERSION=${VERSION}"
 FULL_ZIP=cldr-${VERSION}-json-full.zip
 EXCLUDE="*/.DS_Store"
+DIST=$(pwd)/${DIST}
 
 set -x
+mkdir -p ${DIST}
 # temporarily copy the license file over
-( cd ${OUT} && cp ../LICENSE LICENSE )
-( cd ${OUT} && zip -x "${EXCLUDE}" -r "${FULL_ZIP}" LICENSE cldr-core cldr-rbnf cldr-*-full cldr-bcp47 cldr-transforms )
-#( cd ${OUT} && zip -r cldr-${VERSION}-json-modern.zip LICENSE cldr-core cldr-rbnf cldr-*-modern cldr-bcp47 cldr-transforms )
+cp LICENSE ${OUT}/LICENSE
+( cd ${OUT} && zip -x "${EXCLUDE}" -r "${DIST}/${FULL_ZIP}" * )
 # clean up the license file
-( cd ${OUT} && rm LICENSE )
-
-mv -v ${OUT}/*.zip ${DIST}/
+rm ${OUT}/LICENSE
